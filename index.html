@@ -1541,7 +1541,8 @@ function initFishing(){
  map.addLayer({id:'fi-trout-lbl',type:'symbol',source:'fi-trout',minzoom:11,layout:{visibility:vis(on),'symbol-placement':'line','text-field':['get','n'],'text-size':11,'text-font':['Noto Sans Regular'],'text-optional':true,'text-max-angle':35},paint:{'text-color':'#115e59','text-halo-color':'#fff','text-halo-width':1.2}},before);
  map.addLayer({id:'fi-pt',type:'circle',source:'fi-pts',layout:{visibility:vis(on)},paint:{
   'circle-color':['match',['get','k'],'lake','#146c5a','#1a7a68'],
-  'circle-radius':['match',['get','k'],'lake',['interpolate',['linear'],['zoom'],6,4,12,8],['interpolate',['linear'],['zoom'],8,3.5,12,6.5]],
+  // Top-level zoom interpolate. Lakes go from 4 at z6 to 8 at z12 (the z8 stop, 16/3, sits on that line). Access stays at 3.5 through z8, then reaches 6.5 at z12.
+  'circle-radius':['interpolate',['linear'],['zoom'],6,['match',['get','k'],'lake',4,3.5],8,['match',['get','k'],'lake',16/3,3.5],12,['match',['get','k'],'lake',8,6.5]],
   'circle-stroke-color':'#fff','circle-stroke-width':1.2,
   'circle-opacity':['step',['zoom'],['match',['get','k'],'lake',.95,0],8,.95]
  }},before);

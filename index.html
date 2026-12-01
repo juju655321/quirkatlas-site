@@ -35,15 +35,17 @@
  --ui-left:max(12px, calc(var(--safe-left) + 8px));
 }
 html,body{margin:0;height:100%;font-family:var(--font-body);color:var(--ink)}
-h1,h2,h3,.wordmark,#panel h1,#brandBtn,#welcomeTitle,#aboutTitle,#tmYear{
+h1,h2,h3,.wordmark,#panel h1,#brandBtn,#welcomeTitle,#aboutTitle,#sourcesTitle,#tmYear{
  font-family:var(--font-display);font-optical-sizing:auto;font-weight:650;
 }
 #map{position:absolute;inset:0}
 #menuBtn{position:absolute;top:var(--ui-top);left:var(--ui-left);z-index:6;background:#fff;border:1px solid #ccd;border-radius:8px;padding:8px 12px;font-size:15px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.15);cursor:pointer}
 #brandBtn{position:absolute;top:var(--ui-top);left:calc(var(--ui-left) + 106px);z-index:6;background:#fff;border:1px solid #ccd;border-radius:8px;padding:5px 10px;line-height:0;box-shadow:0 2px 6px rgba(0,0,0,.15);cursor:pointer}#brandBtn img{height:26px;width:auto;display:block}
-#brandBtn:hover,#brandBtn:focus,#menuBtn:hover,#menuBtn:focus,#exploreBtn:hover,#exploreBtn:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+#brandBtn:hover,#brandBtn:focus,#menuBtn:hover,#menuBtn:focus,#exploreBtn:hover,#exploreBtn:focus,#sourcesBtn:hover,#sourcesBtn:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
 #exploreBtn{position:absolute;top:calc(var(--ui-top) + 42px);left:var(--ui-left);z-index:6;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer}
 #exploreBtn[hidden]{display:none}
+#sourcesBtn{position:absolute;top:calc(var(--ui-top) + 42px);left:calc(var(--ui-left) + 148px);z-index:6;background:#fff;color:var(--ink);border:1px solid #ccd;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.15);cursor:pointer;font-family:inherit}
+
 #panel{position:absolute;top:0;left:0;bottom:0;width:320px;max-width:88vw;z-index:7;background:#fff;box-shadow:2px 0 12px rgba(0,0,0,.2);overflow-y:auto;transform:translateX(-105%);transition:transform .25s;padding:max(14px, calc(var(--safe-top) + 8px)) 16px max(80px, calc(var(--safe-bottom) + 24px)) max(16px, calc(var(--safe-left) + 8px))}
 #panel.open{transform:none}
 
@@ -53,7 +55,7 @@ h1,h2,h3,.wordmark,#panel h1,#brandBtn,#welcomeTitle,#aboutTitle,#tmYear{
  #panel{top:auto;left:0;right:0;bottom:0;width:100%;max-width:100%;max-height:min(88vh,740px);border-radius:16px 16px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.25);transform:translateY(110%);padding:4px max(16px, calc(var(--safe-right) + 8px)) max(24px, calc(var(--safe-bottom) + 8px)) max(16px, calc(var(--safe-left) + 8px));z-index:9;visibility:hidden;pointer-events:none}
  #panel.open{transform:none;visibility:visible;pointer-events:auto}
  #closeBtn{position:sticky;top:0;float:right;background:#fff;z-index:1}
- body.panel-open #legend,body.panel-open #discoverBtns,body.panel-open #exploreBtn{display:none !important}
+ body.panel-open #legend,body.panel-open #discoverBtns,body.panel-open #exploreBtn,body.panel-open #sourcesBtn{display:none !important}
  #card{max-height:calc(100% - 100px);z-index:10}
 }
 .official{margin:6px 0 8px;font-weight:600}
@@ -61,6 +63,7 @@ h1,h2,h3,.wordmark,#panel h1,#brandBtn,#welcomeTitle,#aboutTitle,#tmYear{
 body.panel-open #brandBtn{visibility:hidden}
 @media (min-width:901px){
  #exploreBtn{left:auto;right:calc(var(--ui-right) + 46px);top:var(--ui-top)}
+ #sourcesBtn{left:auto;right:calc(var(--ui-right) + 186px);top:var(--ui-top)}
 }
 
 #panel h1{font-size:22px;margin:0 0 2px;letter-spacing:-0.02em;padding-right:28px}
@@ -269,14 +272,19 @@ body.tm-on:not(.sheet-open) #discoverBtns{bottom:var(--tm-h,168px)}
  #sheet{max-height:58vh}
 }
 
-#welcome,#about{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
-#welcome[hidden],#about[hidden]{display:none}
+#welcome,#about,#sources{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#welcome[hidden],#about[hidden],#sources[hidden]{display:none}
 #about{z-index:21}
-.welcome-backdrop,.about-backdrop{position:absolute;inset:0;background:rgba(18,14,12,.45)}
+#sources{z-index:22}
+body.sources-on #panel,body.sources-on #menuBtn,body.sources-on #brandBtn,body.sources-on #exploreBtn,body.sources-on #sourcesBtn,body.sources-on #discoverBtns,body.sources-on #legend,body.sources-on #tmBar,body.sources-on #card,body.sources-on .maplibregl-ctrl-top-right,body.about-on .maplibregl-ctrl-top-right,body.welcome-on .maplibregl-ctrl-top-right,body.about-on #panel,body.about-on #menuBtn,body.about-on #brandBtn,body.about-on #exploreBtn,body.about-on #sourcesBtn,body.about-on #discoverBtns,body.about-on #legend,body.about-on #tmBar,body.welcome-on #panel,body.welcome-on #menuBtn,body.welcome-on #brandBtn,body.welcome-on #exploreBtn,body.welcome-on #sourcesBtn,body.welcome-on #discoverBtns,body.welcome-on #legend{
+ visibility:hidden;pointer-events:none;
+}
+.welcome-backdrop,.about-backdrop,.sources-backdrop{position:absolute;inset:0;background:rgba(18,14,12,.45)}
 .welcome-sheet,.about-sheet{position:relative;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fffaf6;border-radius:20px 20px 0 0;box-shadow:0 -8px 32px rgba(0,0,0,.28);padding:18px 18px max(20px, var(--safe-bottom));color:var(--ink)}
-.welcome-x,.about-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:26px;cursor:pointer;line-height:1;color:var(--muted)}
-.welcome-brand,.about-brand{margin:0 28px 8px 0}.welcome-brand img,.about-brand img{height:32px;width:auto;display:block}
-#welcomeTitle,#aboutTitle{font-size:28px;line-height:1.15;margin:0 28px 8px 0;letter-spacing:-0.03em}
+.sources-sheet{position:relative;width:100%;max-width:720px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -8px 32px rgba(0,0,0,.28);padding:18px 18px max(20px, var(--safe-bottom));color:var(--ink);border-top:3px solid var(--accent)}
+.welcome-x,.about-x,.sources-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:26px;cursor:pointer;line-height:1;color:var(--muted)}
+.welcome-brand,.about-brand,.sources-brand{margin:0 28px 8px 0}.welcome-brand img,.about-brand img,.sources-brand img{height:32px;width:auto;display:block}
+#welcomeTitle,#aboutTitle,#sourcesTitle{font-size:28px;line-height:1.15;margin:0 28px 8px 0;letter-spacing:-0.03em}
 .welcome-sub{font-size:16px;line-height:1.45;color:#3c4650;margin:0 0 14px}
 .start-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .start-chips button{border:1px solid #e2c4b4;background:#fff;color:var(--ink);border-radius:18px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
@@ -295,10 +303,25 @@ body.tm-on:not(.sheet-open) #discoverBtns{bottom:var(--tm-h,168px)}
 .about-sheet{background:#fff}
 .about-sheet p{font-size:15px;line-height:1.5;margin:0 0 10px}
 .about-sheet a{color:var(--link)}
+.about-sheet button.textlink{color:var(--link);background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+.sources-sheet p{font-size:15px;line-height:1.5;margin:0 0 10px}
+.sources-sheet a{color:var(--link)}
+.sources-sheet h3{font-family:var(--font-body);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px}
+.sources-sheet table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4;margin:0 0 12px}
+.sources-sheet th,.sources-sheet td{border-bottom:1px solid #e3e6ea;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+.sources-sheet th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.sources-sheet td:first-child{font-weight:600;white-space:nowrap;padding-right:14px;width:28%}
+@media (max-width:600px){
+ .sources-sheet td:first-child{white-space:normal;width:32%}
+}
+.sources-sheet .note{color:#5a6470;font-size:14px}
+.sources-foot{margin:12px 0 0;font-size:13px}
+.sources-foot button{color:var(--link);background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+
 @media (min-width:701px){
- #welcome,#about{align-items:center;padding:max(24px, calc(var(--safe-top) + 8px)) max(24px, calc(var(--safe-right) + 8px)) max(24px, calc(var(--safe-bottom) + 8px)) max(24px, calc(var(--safe-left) + 8px))}
- .welcome-sheet,.about-sheet{border-radius:20px;max-height:88vh;box-shadow:0 12px 40px rgba(0,0,0,.28)}
- #welcomeTitle,#aboutTitle{font-size:32px}
+ #welcome,#about,#sources{align-items:center;padding:max(24px, calc(var(--safe-top) + 8px)) max(24px, calc(var(--safe-right) + 8px)) max(24px, calc(var(--safe-bottom) + 8px)) max(24px, calc(var(--safe-left) + 8px))}
+ .welcome-sheet,.about-sheet,.sources-sheet{border-radius:20px;max-height:88vh;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+ #welcomeTitle,#aboutTitle,#sourcesTitle{font-size:32px}
  #startList{grid-template-columns:1fr 1fr}
 }
 @media (max-width:600px){
@@ -315,6 +338,7 @@ body.tm-on:not(.sheet-open) #discoverBtns{bottom:var(--tm-h,168px)}
 <button id="menuBtn" aria-controls="panel">☰ Layers</button>
 <button type="button" id="brandBtn" aria-label="Open Start exploring"><img src="brand/wordmark.png" alt="Quirk Atlas" width="119" height="26"></button>
 <button type="button" id="exploreBtn" hidden>Start exploring</button>
+<button type="button" id="sourcesBtn" aria-haspopup="dialog" aria-controls="sources">Sources</button>
 <div id="discoverBtns">
 <button type="button" id="timeBtn" aria-controls="tmBar" aria-pressed="false">⏳ Time Machine</button>
 <button type="button" id="nearBtn" aria-controls="sheet">📍 Near Me</button>
@@ -347,7 +371,7 @@ body.tm-on:not(.sheet-open) #discoverBtns{bottom:var(--tm-h,168px)}
  <h1><img src="brand/wordmark.png" alt="Quirk Atlas" class="panel-wordmark" width="137" height="30"><span class="st">West Virginia</span></h1>
  <p class="by">by <a href="https://www.jupiterrockets.com/" target="_top">Jupiter Rockets</a></p>
  <p class="lede">Discover West Virginia’s wonderfully strange side. Pick what to show, or use Near Me, Road trip and the Time Machine.</p>
- <p class="panel-links"><button type="button" id="panelExplore">Start exploring</button> · <button type="button" id="aboutLink">About / beta</button></p>
+ <p class="panel-links"><button type="button" id="panelExplore">Start exploring</button> · <button type="button" id="aboutLink">About / beta</button> · <button type="button" id="sourcesLink">Sources &amp; method</button></p>
  <div class="search">
   <form id="searchForm" role="search" autocomplete="off">
    <input id="q" type="search" placeholder="Search disasters, towns, cryptids, historic sites, parks, rivers, whitewater, fishing, breweries, wineries, stays, or a trip town" aria-label="Search">
@@ -537,7 +561,7 @@ body.tm-on:not(.sheet-open) #discoverBtns{bottom:var(--tm-h,168px)}
   <h3>Start here</h3>
   <div id="startList"></div>
   <button type="button" class="welcome-go" id="welcomeGo">Show me the map</button>
-  <p class="welcome-foot"><button type="button" id="welcomeAbout">About / beta</button></p>
+  <p class="welcome-foot"><button type="button" id="welcomeAbout">About / beta</button> · <button type="button" id="welcomeSources">Sources &amp; method</button></p>
  </div>
 </div>
 <div id="about" hidden>
@@ -549,9 +573,61 @@ body.tm-on:not(.sheet-open) #discoverBtns{bottom:var(--tm-h,168px)}
   <p>Quirk Atlas is a work in progress from Jupiter Rockets. We’re adding layers bit by bit, starting with West Virginia.</p>
   <p>The Breweries &amp; Wineries layer pins public taprooms and tasting rooms from official state lists. It is not every licensed producer, and hours can change — check before you go.</p>
   <p>Locations can be approximate — each place card shows how precise the pin is, and names its sources. This map is not for engineering, legal or safety use.</p>
-  <p>Sources include the <a href="https://www.wvgs.wvnet.edu/" target="_blank" rel="noopener">West Virginia Geological and Economic Survey (WVGES)</a>, used for some mine-disaster locations and mining context. WVGES records draw on data from the federal Office of Surface Mining and the WV Office of Miners’ Health, Safety and Training. Rivers and streams come from the <a href="https://www.usgs.gov/national-hydrography/national-hydrography-dataset" target="_blank" rel="noopener">USGS National Hydrography Dataset</a> (public domain). Whitewater run facts come from the <a href="https://www.nps.gov/neri/planyourvisit/whitewater.htm" target="_blank" rel="noopener">National Park Service</a>, <a href="https://wvtourism.com/things-to-do/outdoor-adventures/whitewater-rafting/" target="_blank" rel="noopener">WV Tourism</a>, the <a href="https://www.lrh-wc.usace.army.mil/wm/pages/wwsched.html" target="_blank" rel="noopener">U.S. Army Corps of Engineers</a> release schedule, and the WVDNR Whitewater Commission; put-ins and take-outs use official WVDNR access sites, NPS-named accesses, and OpenStreetMap locations. Fishing sites are a simplified derivative of WVDNR Wildlife Resources Section GIS data (not an official WVDNR map; current <a href="https://wvdnr.gov/fishing/fishing-regulations/" target="_blank" rel="noopener">fishing regulations</a> take precedence). Other sources are named in the menu and on each place card.</p>
+  <p>Sources include the <a href="https://www.wvgs.wvnet.edu/" target="_blank" rel="noopener">West Virginia Geological and Economic Survey (WVGES)</a>, used for some mine-disaster locations and mining context. WVGES records draw on data from the federal Office of Surface Mining and the WV Office of Miners’ Health, Safety and Training. Rivers and streams come from the <a href="https://www.usgs.gov/national-hydrography/national-hydrography-dataset" target="_blank" rel="noopener">USGS National Hydrography Dataset</a> (public domain). Whitewater run facts come from the <a href="https://www.nps.gov/neri/planyourvisit/whitewater.htm" target="_blank" rel="noopener">National Park Service</a>, <a href="https://wvtourism.com/things-to-do/outdoor-adventures/whitewater-rafting/" target="_blank" rel="noopener">WV Tourism</a>, the <a href="https://www.lrh-wc.usace.army.mil/wm/pages/wwsched.html" target="_blank" rel="noopener">U.S. Army Corps of Engineers</a> release schedule, and the WVDNR Whitewater Commission; put-ins and take-outs use official WVDNR access sites, NPS-named accesses, and OpenStreetMap locations. Fishing sites are a simplified derivative of WVDNR Wildlife Resources Section GIS data (not an official WVDNR map; current <a href="https://wvdnr.gov/fishing/fishing-regulations/" target="_blank" rel="noopener">fishing regulations</a> take precedence). Other sources are named in the menu and on each place card. See <button type="button" id="aboutSources" class="textlink">Sources &amp; method</button> for a layer-by-layer list.</p>
   <p>A few preferences, including whether you’ve seen this welcome, stay in this browser only. We don’t use tracking cookies. See <a href="privacy.html">Privacy</a> for data credits and what happens in your browser.</p>
   <p><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="https://www.jupiterrockets.com/">Jupiter Rockets home</a></p>
+ </div>
+</div>
+<div id="sources" hidden>
+ <div class="sources-backdrop" id="sourcesBackdrop"></div>
+ <div class="sources-sheet" role="dialog" aria-modal="true" aria-labelledby="sourcesTitle">
+  <button type="button" class="sources-x" id="sourcesX" aria-label="Close sources and method">×</button>
+  <p class="sources-brand"><img src="brand/wordmark.png" alt="Quirk Atlas" width="146" height="32"></p>
+  <h2 id="sourcesTitle">Sources &amp; method</h2>
+  <p>Quirk Atlas is a public beta map of West Virginia from <a href="https://www.jupiterrockets.com/">Jupiter Rockets</a>. Locations can be approximate — each place card shows how precise the pin is, and names its sources. This map is not for engineering, legal or safety use.</p>
+
+  <h3>How the map is made</h3>
+  <p>Most layers are compiled ahead of time from the public sources in the table below, then drawn as pins, lines or areas. Search over the map’s own places runs on your device. The Places button, used only when you submit it, sends one lookup to OpenStreetMap <a href="https://operations.osmfoundation.org/policies/nominatim/" target="_blank" rel="noopener">Nominatim</a>, limited to West Virginia, at most once per second.</p>
+  <p>Road-trip driving routes are requested from the <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS OSRM public routing server</a>. If that request fails, a straight-line corridor is drawn on your device and nothing is sent.</p>
+  <p>Mine-disaster pins start from the West Virginia Office of Miners’ Health, Safety and Training list and are cross-checked with the NIOSH Mining Disasters database. When a mine can be matched to an MSHA coordinate or a WVGES mined-area outline, the pin is placed at the mine. Otherwise it is placed at the town, using USGS GNIS or OpenStreetMap, and the card shows that precision.</p>
+  <p>Fishing sites are a simplified derivative of <a href="https://wvdnr.gov/gis-mapping/" target="_blank" rel="noopener">WVDNR Wildlife Resources Section GIS</a> (public access sites, trout-stocked streams and public fishing lakes). This is not an official WVDNR map. Current <a href="https://wvdnr.gov/fishing/fishing-regulations/" target="_blank" rel="noopener">fishing regulations</a> take precedence, and cards link the current <a href="https://wvdnr.gov/fishing/fish-stocking/" target="_blank" rel="noopener">trout stocking report</a> rather than freezing stocking dates in the app. The full original GIS datasets are not redistributed.</p>
+  <p>Whitewater runs follow official NPS, WV Tourism, U.S. Army Corps of Engineers and W.Va. CSR 58-12 descriptions, drawn along the USGS river map between verified public access points. Outfitters come from the current WVDNR Whitewater Commission list and are pinned only when a public street address can be geocoded with the U.S. Census geocoder or OpenStreetMap.</p>
+  <p>Other place layers are curated from the official lists and public datasets named below. Coordinates come from those datasets, OpenStreetMap, the U.S. Census geocoder, the WV GIS Technical Center site-address locator, Wikidata or a source page. Photos appear only when a Wikimedia Commons file is public domain, CC0, CC BY or CC BY-SA, with author and license credit on the card.</p>
+  <p>Layers are rebuilt from these sources when the map is updated. Hours, access and similar details can change — check official pages before you go.</p>
+
+  <h3>Sources and licenses</h3>
+  <table>
+   <thead><tr><th>Layer</th><th>Source</th><th>License</th></tr></thead>
+   <tbody>
+    <tr><td>Basemap</td><td><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> / OpenMapTiles, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></td><td>ODbL 1.0</td></tr>
+    <tr><td>Map engine</td><td><a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre GL JS</a></td><td>BSD-3-Clause</td></tr>
+    <tr><td>West Virginia outline</td><td>OpenStreetMap, via Nominatim</td><td>ODbL 1.0</td></tr>
+    <tr><td>Mine disasters</td><td><a href="https://minesafety.wv.gov/historical-statistical-data/wv-mine-disasters-1884-to-present/" target="_blank" rel="noopener">WV Office of Miners’ Health, Safety and Training</a> disaster list; <a href="https://wwwn.cdc.gov/NIOSH-Mining/MMWC/MineDisasters/Table" target="_blank" rel="noopener">NIOSH Mining Disasters</a>; <a href="https://www.msha.gov/data-and-reports/mine-data-retrieval-system" target="_blank" rel="noopener">MSHA Mines data set</a>; some mine locations from the <a href="https://www.wvgs.wvnet.edu/" target="_blank" rel="noopener">West Virginia Geological and Economic Survey (WVGES)</a>, whose records draw on the federal Office of Surface Mining and the WV Office of Miners’ Health, Safety and Training; town points from USGS GNIS or OpenStreetMap</td><td>MSHA and GNIS are U.S. public domain. Credit WVGES, OMHST and NIOSH.</td></tr>
+    <tr><td>Coal &amp; ghost towns</td><td>Wikipedia ghost-town, coal-town and company-town lists and articles; NPS pages for Kaymoor, Nuttallburg and Thurmond; mining context from <a href="https://www.wvgs.wvnet.edu/" target="_blank" rel="noopener">WVGES</a></td><td>Wikipedia text is CC BY-SA. NPS is U.S. public domain. Credit WVGES.</td></tr>
+    <tr><td>Abandoned mine sites</td><td><a href="https://tagis.dep.wv.gov/home/gis%20data" target="_blank" rel="noopener">WVDEP Abandoned Mine Lands</a></td><td>Credit WVDEP.</td></tr>
+    <tr><td>Cryptids &amp; unusual places</td><td>Hand-checked pins from Wikipedia, <a href="https://www.wvencyclopedia.org/" target="_blank" rel="noopener">e-WV</a>, WV Tourism and other pages named on each card. Coordinates from those pages, OpenStreetMap or the U.S. Census geocoder</td><td>As credited on each card.</td></tr>
+    <tr><td>National Register</td><td><a href="https://npgallery.nps.gov/NRHP/" target="_blank" rel="noopener">NPS National Register / NPGallery</a> locations; descriptions and some years from NPS, <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> and Wikipedia</td><td>NPS is U.S. public domain. Wikidata is CC0. Wikipedia is CC BY-SA.</td></tr>
+    <tr><td>Landmarks &amp; national parks</td><td>National Park Service; Wikidata</td><td>U.S. public domain / CC0</td></tr>
+    <tr><td>Civil War battlefields</td><td>NPS Civil War Sites Advisory Board / American Battlefield Protection Program battle pages; coordinates from Wikidata</td><td>U.S. public domain / CC0</td></tr>
+    <tr><td>Covered bridges</td><td><a href="https://transportation.wv.gov/covered-bridges" target="_blank" rel="noopener">WVDOT covered-bridge list and fact pages</a>; NPS National Register nominations; <a href="https://wvtourism.com/scenic-covered-bridges-wv/" target="_blank" rel="noopener">WV Tourism</a>; AASHTO Journal (May 26, 2023) for Carrollton; two relocated sites from OpenStreetMap</td><td>Official public sources; OpenStreetMap ODbL for two relocated pins.</td></tr>
+    <tr><td>Parks, forests &amp; WMAs</td><td><a href="https://www.wvdnr.gov/" target="_blank" rel="noopener">West Virginia Division of Natural Resources</a> public-land boundaries via the <a href="https://www.mapwv.gov/" target="_blank" rel="noopener">WV GIS Technical Center</a>. Summersville Lake State Park’s point is from Wikidata</td><td>Credit WVDNR and WVGISTC. Wikidata is CC0.</td></tr>
+    <tr><td>Scenic byways &amp; backways</td><td><a href="https://transportation.wv.gov/" target="_blank" rel="noopener">West Virginia Department of Transportation</a> Linear Referencing System (current scenic-byway events); national designations from <a href="https://fhwaapps.fhwa.dot.gov/bywaysp/States/Show/WV" target="_blank" rel="noopener">FHWA America’s Byways</a>; some lengths and classes from e-WV</td><td>Credit WVDOT. FHWA is U.S. government work.</td></tr>
+    <tr><td>Rivers &amp; streams</td><td><a href="https://www.usgs.gov/national-hydrography/national-hydrography-dataset" target="_blank" rel="noopener">USGS National Hydrography Dataset</a> (Best Resolution West Virginia state extract, published 2023-12-27), generalized for the map</td><td>U.S. public domain</td></tr>
+    <tr><td>Whitewater rafting</td><td><a href="https://www.nps.gov/neri/planyourvisit/whitewater.htm" target="_blank" rel="noopener">National Park Service</a>; <a href="https://wvtourism.com/things-to-do/outdoor-adventures/whitewater-rafting/" target="_blank" rel="noopener">WV Tourism</a>; the <a href="https://www.lrh-wc.usace.army.mil/wm/pages/wwsched.html" target="_blank" rel="noopener">U.S. Army Corps of Engineers</a> release schedule; W.Va. CSR 58-12 designated zones; official <a href="https://wvdnr.gov/gis-mapping/" target="_blank" rel="noopener">WVDNR</a> public access sites and the <a href="https://whitewater.wvdnr.gov/OutfittersAndGuides?Area=OutfittersAndGuides" target="_blank" rel="noopener">WVDNR Whitewater Commission</a> outfitters list; some access and outfitter locations from OpenStreetMap; run lines from the USGS river map</td><td>Official public sources; OpenStreetMap ODbL for some pins.</td></tr>
+    <tr><td>Fishing</td><td>A simplified derivative of public <a href="https://wvdnr.gov/gis-mapping/" target="_blank" rel="noopener">WVDNR</a> Wildlife Resources Section GIS (public fishing access sites, trout-stocked streams and public fishing lakes). Credit: West Virginia Division of Natural Resources</td><td>Not an official WVDNR map or dataset. Current <a href="https://wvdnr.gov/fishing/fishing-regulations/" target="_blank" rel="noopener">West Virginia Fishing Regulations</a> take precedence.</td></tr>
+    <tr><td>Breweries &amp; wineries</td><td>Public taprooms and tasting rooms from <a href="https://wvtourism.com/things-to-do/arts-culture-history/dining-drinks/craft-beer/" target="_blank" rel="noopener">WV Tourism craft beer</a> and <a href="https://wvtourism.com/wineries/" target="_blank" rel="noopener">wineries</a> pages, the <a href="https://abca.wv.gov/media/32647/download?inline=" target="_blank" rel="noopener">WV Alcohol Beverage Control Administration Resident Brewers list (July 2025)</a> and <a href="https://abca.wv.gov/media/32657/download?inline=" target="_blank" rel="noopener">FY2025 annual report</a>, and the <a href="https://agriculture.wv.gov/wp-content/uploads/WVG-Directory-South-East.pdf" target="_blank" rel="noopener">WV Department of Agriculture West Virginia Grown directory</a>. <a href="https://www.openbrewerydb.org/" target="_blank" rel="noopener">Open Brewery DB</a> was used only as a lead list. Some locations use the U.S. Census geocoder, OpenStreetMap or the WV GIS Technical Center site-address locator</td><td>Official public sources. OpenStreetMap ODbL. Open Brewery DB is MIT License, used for leads only. Credit WVGISTC, WVDHSEM and county address coordinators for locator points.</td></tr>
+    <tr><td>Quirky stays</td><td>A hand-checked list starting from OpenStreetMap lodging features, matched to National Register records and each place’s own website</td><td>OpenStreetMap ODbL; National Register is U.S. public domain.</td></tr>
+    <tr><td>Pepperoni Roll Trail</td><td>The <a href="https://lovemarionwv.com/wv-pepperoni-roll-trail/" target="_blank" rel="noopener">WV Pepperoni Roll Trail</a> (Marion County CVB), plus local news named on each card. Locations from the U.S. Census geocoder or OpenStreetMap. Unlock the layer from search or the title easter egg</td><td>As credited on each card. Census is U.S. public domain. OpenStreetMap ODbL.</td></tr>
+    <tr><td>Time Machine borders</td><td><a href="https://publications.newberry.org/ahcb/" target="_blank" rel="noopener">Atlas of Historical County Boundaries, The Newberry Library</a>. Our copy is generalized and clipped to present-day West Virginia</td><td>CC BY-NC-SA 2.5. Shared under the same license. This license is NonCommercial.</td></tr>
+    <tr><td>Time Machine milestones</td><td>e-WV (West Virginia Humanities Council), the National Archives, the Library of Virginia, NPS and PBS, with links on each milestone</td><td>As linked on each milestone.</td></tr>
+    <tr><td>Place search</td><td>OpenStreetMap <a href="https://operations.osmfoundation.org/policies/nominatim/" target="_blank" rel="noopener">Nominatim</a>, only on submit, limited to West Virginia</td><td>ODbL 1.0</td></tr>
+    <tr><td>Road-trip routing</td><td><a href="https://project-osrm.org/" target="_blank" rel="noopener">Open Source Routing Machine (OSRM)</a> via the <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS public demo</a></td><td>OpenStreetMap ODbL. Public-demo terms apply.</td></tr>
+    <tr><td>Photos</td><td><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> files that are public domain, CC0, CC BY or CC BY-SA</td><td>Author and license are credited on each card.</td></tr>
+    <tr><td>Fonts</td><td><a href="https://fonts.google.com/specimen/Fraunces" target="_blank" rel="noopener">Fraunces</a> (Undercase Type) and <a href="https://fonts.google.com/specimen/Source+Sans+3" target="_blank" rel="noopener">Source Sans 3</a> (Adobe), self-hosted</td><td>SIL Open Font License 1.1</td></tr>
+   </tbody>
+  </table>
+  <p class="note">Please credit these sources if you reuse the data. Changed OpenStreetMap-derived databases must also be shared under ODbL. See <a href="privacy.html">Privacy</a> for the full credit list and what happens in your browser.</p>
+  <p class="sources-foot"><button type="button" id="sourcesAbout">About / beta</button> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="https://www.jupiterrockets.com/">Jupiter Rockets home</a></p>
  </div>
 </div>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -566,7 +642,7 @@ const wide=window.innerWidth>900;
 const PAD=wide?{top:20,bottom:30,left:340,right:30}:{top:20,bottom:20,left:10,right:10};
 const FIT_PAD=wide?{top:80,bottom:80,left:380,right:80}:60;
 const map=window.__map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',bounds:WV_BOUNDS,fitBoundsOptions:{padding:PAD},attributionControl:false});
-map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL) · Mine data: WV OMHST, NIOSH, MSHA, <a href="https://www.wvgs.wvnet.edu/" target="_blank" rel="noopener">West Virginia Geological and Economic Survey (WVGES)</a> · Legends &amp; oddities: sources on each card · Rivers: <a href="https://www.usgs.gov/national-hydrography/national-hydrography-dataset" target="_blank" rel="noopener">USGS National Hydrography Dataset</a> · Fishing: <a href="https://wvdnr.gov/gis-mapping/" target="_blank" rel="noopener">WVDNR</a> · Whitewater: NPS, WV Tourism, USACE, <a href="https://whitewater.wvdnr.gov/OutfittersAndGuides?Area=OutfittersAndGuides" target="_blank" rel="noopener">WVDNR outfitters</a> · Place search: Nominatim · Historic borders: <a href="https://publications.newberry.org/ahcb/" target="_blank">Newberry Library AHCB</a> (CC BY-NC-SA) · Routing: <a href="https://project-osrm.org/" target="_blank">OSRM</a> / <a href="https://routing.openstreetmap.de/about.html" target="_blank">FOSSGIS</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank">Fix the map</a>'}));
+map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL) · Mine data: WV OMHST, NIOSH, MSHA, <a href="https://www.wvgs.wvnet.edu/" target="_blank" rel="noopener">West Virginia Geological and Economic Survey (WVGES)</a> · Legends &amp; oddities: sources on each card · Rivers: <a href="https://www.usgs.gov/national-hydrography/national-hydrography-dataset" target="_blank" rel="noopener">USGS National Hydrography Dataset</a> · Fishing: <a href="https://wvdnr.gov/gis-mapping/" target="_blank" rel="noopener">WVDNR</a> · Whitewater: NPS, WV Tourism, USACE, <a href="https://whitewater.wvdnr.gov/OutfittersAndGuides?Area=OutfittersAndGuides" target="_blank" rel="noopener">WVDNR outfitters</a> · Place search: Nominatim · Historic borders: <a href="https://publications.newberry.org/ahcb/" target="_blank">Newberry Library AHCB</a> (CC BY-NC-SA) · Routing: <a href="https://project-osrm.org/" target="_blank">OSRM</a> / <a href="https://routing.openstreetmap.de/about.html" target="_blank">FOSSGIS</a> · <a href="#sources" class="attr-sources">Sources &amp; method</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank">Fix the map</a>'}));
 map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
 map.addControl(new maplibregl.GeolocateControl({}),'top-right');
 const $=id=>document.getElementById(id);
@@ -2507,11 +2583,21 @@ function hasShareHash(){return /^#(cb|c|d|p|h|s|b|r|t|y|g|m|a|v|f|u|w)=/.test(lo
 function welcomeSeen(){try{return localStorage.getItem('wvmap_welcome')==='1';}catch(e){return false;}}
 function markWelcomeSeen(){try{localStorage.setItem('wvmap_welcome','1');}catch(e){}}
 function closeAbout(){const a=$('about');if(a){a.hidden=true;}document.body.classList.remove('about-on');}
+function closeSources(){const s=$('sources');if(s){s.hidden=true;}document.body.classList.remove('sources-on');}
+function openSources(){
+ closeAbout();
+ const s=$('sources');if(!s) return;
+ s.hidden=false;document.body.classList.add('sources-on');
+ const x=$('sourcesX');if(x) x.focus();
+}
 function openAbout(){
+ closeSources();
  const a=$('about');if(!a) return;
  a.hidden=false;document.body.classList.add('about-on');
  const x=$('aboutX');if(x) x.focus();
 }
+function isSourcesHash(){return /^#(sources|method)$/.test(location.hash);}
+
 function showExploreBtn(){if($('exploreBtn')) $('exploreBtn').hidden=false;}
 function hideWelcome(remember){
  const w=$('welcome');if(w) w.hidden=true;
@@ -2521,6 +2607,7 @@ function hideWelcome(remember){
 }
 function showWelcome(){
  closeAbout();
+ closeSources();
  const w=$('welcome');if(!w) return;
  w.hidden=false;document.body.classList.add('welcome-on');
  const x=$('welcomeX');if(x) x.focus();
@@ -2529,6 +2616,7 @@ function runStart(item){
  if(!item) return;
  hideWelcome(true);
  closeAbout();
+ closeSources();
  closePanelOnPhone();
  if(item.kind==='time') openTime(item.year||1863);
  else if(item.kind==='near') openSheet('near');
@@ -2564,19 +2652,34 @@ function initWelcome(){
  bind('welcomeGo',()=>hideWelcome(true));
  bind('welcomeBackdrop',()=>hideWelcome(true));
  bind('welcomeAbout',()=>openAbout());
+ bind('welcomeSources',()=>openSources());
  bind('aboutX',closeAbout);
  bind('aboutBackdrop',closeAbout);
+ bind('aboutSources',()=>openSources());
+ bind('sourcesX',closeSources);
+ bind('sourcesBackdrop',closeSources);
+ bind('sourcesAbout',()=>openAbout());
+ bind('sourcesBtn',()=>openSources());
+ bind('sourcesLink',()=>openSources());
  bind('exploreBtn',showWelcome);
  bind('brandBtn',showWelcome);
  bind('panelExplore',()=>{panel.classList.remove('open');syncPanelOpen();showWelcome();});
  bind('aboutLink',()=>{openAbout();});
+ document.addEventListener('click',e=>{
+  const a=e.target.closest && e.target.closest('a[href="#sources"],a[href="#method"],a.attr-sources');
+  if(!a) return;
+  e.preventDefault();
+  openSources();
+ });
  document.addEventListener('keydown',e=>{
   if(e.key!=='Escape') return;
+  if($('sources')&&!$('sources').hidden){closeSources();e.preventDefault();return;}
   if(!$('about').hidden){closeAbout();e.preventDefault();return;}
   if(!$('welcome').hidden){hideWelcome(true);e.preventDefault();}
  });
- if(welcomeSeen()||hasShareHash()){showExploreBtn();if($('welcome')) $('welcome').hidden=true;document.body.classList.remove('welcome-on');}
+ if(welcomeSeen()||hasShareHash()||isSourcesHash()){showExploreBtn();if($('welcome')) $('welcome').hidden=true;document.body.classList.remove('welcome-on');}
  else showWelcome();
+ if(isSourcesHash()) openSources();
  window.__welcome={show:showWelcome,hide:hideWelcome,start:START};
 }
 
